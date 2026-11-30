@@ -1149,6 +1149,7 @@ def inscricoes_view(page):
     if picker is None:
         picker = ft.FilePicker()
         page.overlay.append(picker)
+        page.update()
         S["_inscricoes_picker"] = picker
 
     @_tratar_falha_de_ligacao
@@ -1725,6 +1726,7 @@ def relatorios_view(page):
     if picker is None:
         picker = ft.FilePicker()
         page.overlay.append(picker)
+        page.update()
         S["_relatorio_picker"] = picker
 
     def obter_linhas():
