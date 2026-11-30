@@ -59,19 +59,21 @@ def _avisar_sem_base_de_dados():
     page = S.get("_page")
     if page is None:
         return False
-    page.show_dialog(ft.SnackBar(
-        content="Não está conectado à base de dados. Verifique a ligação e tente novamente.",
+    page.open(ft.SnackBar(
+        content=ft.Text("Não está conectado à base de dados. Verifique a ligação e tente novamente."),
         bgcolor=VERMELHO,
         duration=6000,
+        open=True,
     ))
     return True
 
 
 def _mostrar_mensagem(page, texto, sucesso=True):
-    page.show_dialog(ft.SnackBar(
-        content=texto,
+    page.open(ft.SnackBar(
+        content=ft.Text(texto),
         bgcolor=VERDE if sucesso else VERMELHO,
         duration=4000,
+        open=True,
     ))
 
 
@@ -149,7 +151,10 @@ def login_view(page: ft.Page, on_ok):
         width=440,
         padding=36,
         bgcolor=ft.Colors.WHITE,
-        border=ft.Border.all(1, "#E2E9E4"),
+        border=ft.Border(
+            top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"),
+            bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4"),
+        ),
         border_radius=22,
     )],
         alignment=ft.MainAxisAlignment.CENTER,
@@ -226,7 +231,7 @@ def home_view(page: ft.Page, on_logout):
             ),
             data=secao,
             on_click=escolher_secao if ativo else None,
-            padding=ft.Padding.symmetric(horizontal=14, vertical=12),
+            padding=ft.Padding(14, 12, 14, 12),
             border_radius=12,
             bgcolor=VERDE_CLARO if selecionado else None,
             opacity=1 if ativo else 0.42,
@@ -249,7 +254,7 @@ def home_view(page: ft.Page, on_logout):
                                 color=ft.Colors.GREY_700),
                     ], spacing=2, expand=True),
                 ], spacing=12),
-                padding=ft.Padding.only(left=8, right=8, top=8, bottom=16),
+                padding=ft.Padding(8, 8, 8, 16),
             ),
             ft.Divider(),
             ft.Text("MENU", size=11, weight=ft.FontWeight.BOLD,
@@ -279,7 +284,7 @@ def home_view(page: ft.Page, on_logout):
         width=220,
         padding=12,
         bgcolor=ft.Colors.WHITE,
-        border=ft.Border.all(1, "#E2E9E4"),
+        border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
         border_radius=14,
     )
 
@@ -304,9 +309,9 @@ def home_view(page: ft.Page, on_logout):
                 ft.Container(expand=True),
                 ft.Container(content=prova_dd, width=390),
             ], vertical_alignment=ft.CrossAxisAlignment.CENTER),
-            padding=ft.Padding.symmetric(horizontal=18, vertical=10),
+            padding=ft.Padding(18, 10, 18, 10),
             bgcolor=ft.Colors.WHITE,
-            border=ft.Border.all(1, "#E2E9E4"),
+            border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
             border_radius=14,
         ),
         ft.Row([
@@ -315,7 +320,7 @@ def home_view(page: ft.Page, on_logout):
                 content=corpo,
                 padding=20,
                 bgcolor=ft.Colors.WHITE,
-                border=ft.Border.all(1, "#E2E9E4"),
+                border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
                 border_radius=14,
                 expand=True,
             ),
@@ -385,7 +390,7 @@ def area_aluno_view(page, on_logout):
                     ft.Text(" · ".join(resultados)),
                 ], spacing=6),
                 padding=16,
-                border=ft.Border.all(1, "#E2E9E4"),
+                border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
                 border_radius=14,
                 bgcolor=ft.Colors.WHITE,
             ))
@@ -416,16 +421,16 @@ def area_aluno_view(page, on_logout):
                     style=ft.ButtonStyle(color=VERMELHO),
                 ),
             ], vertical_alignment=ft.CrossAxisAlignment.CENTER),
-            padding=ft.Padding.symmetric(horizontal=22, vertical=12),
+            padding=ft.Padding(22, 12, 22, 12),
             bgcolor=ft.Colors.WHITE,
-            border=ft.Border.all(1, "#E2E9E4"),
+            border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
             border_radius=18,
         ),
         ft.Container(
             content=ft.Column(detalhes_aluno, spacing=12, scroll=ft.ScrollMode.AUTO),
             padding=24,
             bgcolor=ft.Colors.WHITE,
-            border=ft.Border.all(1, "#E2E9E4"),
+            border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
             border_radius=18,
             expand=True,
         ),
@@ -490,7 +495,7 @@ def resumo_view(page):
             width=210,
             padding=18,
             bgcolor=ft.Colors.WHITE,
-            border=ft.Border.all(1, "#DCE6DF"),
+            border=ft.Border(top=ft.BorderSide(1, "#DCE6DF"), right=ft.BorderSide(1, "#DCE6DF"), bottom=ft.BorderSide(1, "#DCE6DF"), left=ft.BorderSide(1, "#DCE6DF")),
             border_radius=14,
         )
 
@@ -547,9 +552,10 @@ def config_view(page, on_prova_apagada=None):
         quantidade = query("SELECT COUNT(*) AS total FROM provas", one=True)["total"]
 
         if quantidade == 0:
-            page.show_dialog(ft.SnackBar(
-                content="Não existem provas para apagar.",
+            page.open(ft.SnackBar(
+                content=ft.Text("Não existem provas para apagar."),
                 duration=4000,
+                open=True,
             ))
             return
 
@@ -560,12 +566,12 @@ def config_view(page, on_prova_apagada=None):
             nome.value = local.value = data_.value = ""
             ano.value = str(date.today().year)
             estado.value = "Planeada"
-            page.pop_dialog()
+            page.close(dialog_apagar_todas)
             carregar()
             if on_prova_apagada:
                 on_prova_apagada()
 
-        page.show_dialog(ft.AlertDialog(
+        dialog_apagar_todas = ft.AlertDialog(
             modal=True,
             title=ft.Text("Apagar todas as provas?"),
             content=ft.Text(
@@ -574,14 +580,15 @@ def config_view(page, on_prova_apagada=None):
                 "e classificações associadas. Esta ação não pode ser desfeita."
             ),
             actions=[
-                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.close(dialog_apagar_todas)),
                 ft.TextButton(
                     "Apagar todas as provas", on_click=apagar_todas,
                     style=ft.ButtonStyle(color=VERMELHO),
                 ),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
-        ))
+        )
+        page.open(dialog_apagar_todas)
 
     @_tratar_falha_de_ligacao
     def confirmar_apagamento(e):
@@ -600,12 +607,12 @@ def config_view(page, on_prova_apagada=None):
                 nome.value = local.value = data_.value = ""
                 ano.value = str(date.today().year)
                 estado.value = "Planeada"
-            page.pop_dialog()
+            page.close(dialog_apagar)
             carregar()
             if on_prova_apagada:
                 on_prova_apagada()
 
-        page.show_dialog(ft.AlertDialog(
+        dialog_apagar = ft.AlertDialog(
             modal=True,
             title=ft.Text("Apagar prova?"),
             content=ft.Text(
@@ -615,14 +622,15 @@ def config_view(page, on_prova_apagada=None):
                 "não pode ser desfeita."
             ),
             actions=[
-                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.close(dialog_apagar)),
                 ft.TextButton(
                     "Apagar prova", on_click=apagar,
                     style=ft.ButtonStyle(color=VERMELHO),
                 ),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
-        ))
+        )
+        page.open(dialog_apagar)
 
     @_tratar_falha_de_ligacao
     def editar(e):
@@ -672,10 +680,10 @@ def config_view(page, on_prova_apagada=None):
             execute("DELETE FROM ocorrencias WHERE prova_id=%s", (pid,))
             execute("DELETE FROM partidas WHERE prova_id=%s", (pid,))
             execute("UPDATE inscricoes SET estado='Inscrito' WHERE prova_id=%s", (pid,))
-            page.pop_dialog()
+            page.close(dialog_reiniciar)
             _mostrar_mensagem(page, "Dados operacionais da prova reiniciados.")
 
-        page.show_dialog(ft.AlertDialog(
+        dialog_reiniciar = ft.AlertDialog(
             modal=True,
             title=ft.Text("Reiniciar dados operacionais?"),
             content=ft.Text(
@@ -684,14 +692,15 @@ def config_view(page, on_prova_apagada=None):
                 "ao estado «Inscrito». Esta ação não pode ser desfeita."
             ),
             actions=[
-                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.close(dialog_reiniciar)),
                 ft.TextButton(
                     "Reiniciar", on_click=reiniciar,
                     style=ft.ButtonStyle(color=VERMELHO),
                 ),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
-        ))
+        )
+        page.open(dialog_reiniciar)
 
     carregar()
     return ft.Column([
@@ -722,9 +731,9 @@ def inscricoes_view(page):
     pesquisa = ft.TextField(
         label="Pesquisar por nome, número ou dorsal",
         prefix_icon=ft.Icons.SEARCH,
-        width=300,
-        height=44,
-        border_radius=20,
+        width=280,
+        height=48,
+        border_radius=10,
         border_color="#9DCDB1",
         bgcolor=ft.Colors.WHITE,
     )
@@ -735,21 +744,21 @@ def inscricoes_view(page):
             ft.dropdown.Option("3", "3.º ciclo"),
             ft.dropdown.Option("secundario", "Secundário"),
         ],
-        width=200,
+        width=180,
     )
     ano_inscricao = ft.Dropdown(
         label="Ano",
         hint_text="Seleciona o ciclo",
         disabled=True,
         visible=False,
-        width=160,
+        width=150,
     )
     turma_inscricao = ft.Dropdown(
         label="Turma",
         hint_text="Seleciona o ano",
         disabled=True,
         visible=False,
-        width=160,
+        width=150,
     )
     turmas_por_letra = {}
     contador_alunos = ft.Text(size=12, color="#637168")
@@ -760,7 +769,28 @@ def inscricoes_view(page):
         contador_alunos.value = "Seleciona o ciclo, o ano e a turma."
         page.update()
 
-    lista = ft.Column()
+    tabela_inscritos = ft.DataTable(
+        columns=[
+            ft.DataColumn(ft.Text("Aluno", weight=ft.FontWeight.BOLD)),
+            ft.DataColumn(ft.Text("Escalão", weight=ft.FontWeight.BOLD)),
+            ft.DataColumn(ft.Text("Desporto adaptado", weight=ft.FontWeight.BOLD)),
+            ft.DataColumn(ft.Text("", weight=ft.FontWeight.BOLD)),
+        ],
+        rows=[],
+        heading_row_color="#EAF3ED",
+        heading_text_style=ft.TextStyle(
+            color=VERDE_ESCURO,
+            weight=ft.FontWeight.BOLD,
+        ),
+        data_row_min_height=68,
+        data_row_max_height=82,
+        column_spacing=28,
+        horizontal_margin=18,
+        divider_thickness=0.7,
+        show_bottom_border=True,
+        bgcolor=ft.Colors.WHITE,
+    )
+    contador_inscritos = ft.Text("0 alunos inscritos", size=14, weight=ft.FontWeight.BOLD)
     tabela_alunos = ft.DataTable(
         columns=[
             ft.DataColumn(ft.Text("Aluno", weight=ft.FontWeight.BOLD)),
@@ -845,8 +875,9 @@ def inscricoes_view(page):
         page.update()
 
     def carregar():
-        lista.controls.clear()
+        tabela_inscritos.rows.clear()
         if not pid:
+            contador_inscritos.value = "0 alunos inscritos"
             page.update()
             return
         termo = (pesquisa.value or "").strip()
@@ -856,19 +887,43 @@ def inscricoes_view(page):
             filtro = """ AND (a.nome LIKE %s OR a.numero_aluno LIKE %s
                              OR CAST(i.dorsal AS CHAR) LIKE %s)"""
             params.extend((f"%{termo}%", f"%{termo}%", f"%{termo}%"))
-        for i in query("""SELECT i.id, i.dorsal, i.estado, i.indicador_da, a.nome, a.numero_aluno,
+        inscritos = query("""SELECT i.id, i.dorsal, i.estado, i.indicador_da, a.nome, a.numero_aluno,
                                  e.nome AS escalao
                           FROM inscricoes i
                           JOIN alunos a ON a.id=i.aluno_id
                           LEFT JOIN escaloes e ON e.id=i.escalao_id
-                          WHERE i.prova_id=%s""" + filtro + " ORDER BY i.dorsal", tuple(params)):
-            lista.controls.append(ft.ListTile(
-                title=ft.Text(f"#{i['dorsal']} · {i['nome']}"),
-                subtitle=ft.Text(f"nº {i['numero_aluno']} · {i['escalao'] or '-'} · {i['estado']}"
-                                 f"{' · DA' if i['indicador_da'] else ''}"),
-                trailing=ft.IconButton(ft.Icons.DELETE, data=i["id"], on_click=apagar,
-                                       icon_color=VERMELHO),
-            ))
+                          WHERE i.prova_id=%s""" + filtro + " ORDER BY i.dorsal", tuple(params))
+        contador_inscritos.value = (
+            f"{len(inscritos)} aluno{'s' if len(inscritos) != 1 else ''} "
+            f"inscrito{'s' if len(inscritos) != 1 else ''}"
+        )
+        for i in inscritos:
+            tabela_inscritos.rows.append(ft.DataRow(cells=[
+                ft.DataCell(ft.Column([
+                    ft.Text(i["nome"], weight=ft.FontWeight.BOLD),
+                    ft.Text(
+                        f"Nº {i['numero_aluno']} · Dorsal #{i['dorsal']}",
+                        size=12,
+                        color="#637168",
+                    ),
+                ], spacing=3)),
+                ft.DataCell(ft.Text(i["escalao"] or "Sem escalão", color=VERDE_ESCURO)),
+                ft.DataCell(ft.Container(
+                    content=ft.Text("Sim" if i["indicador_da"] else "Não",
+                                    size=12, weight=ft.FontWeight.W_600,
+                                    color=VERDE_ESCURO if i["indicador_da"] else TEXTO),
+                    padding=ft.Padding(10, 5, 10, 5),
+                    border_radius=10,
+                    bgcolor=VERDE_CLARO if i["indicador_da"] else "#F1F3F2",
+                )),
+                ft.DataCell(ft.IconButton(
+                    ft.Icons.DELETE_OUTLINE,
+                    tooltip="Remover inscrição",
+                    data=i["id"],
+                    on_click=apagar,
+                    icon_color=VERMELHO,
+                )),
+            ]))
         page.update()
 
     @_tratar_falha_de_ligacao
@@ -1058,19 +1113,20 @@ def inscricoes_view(page):
         )["total"]
 
         if quantidade == 0:
-            page.show_dialog(ft.SnackBar(
-                content="Não existem inscritos nesta prova.",
+            page.open(ft.SnackBar(
+                content=ft.Text("Não existem inscritos nesta prova."),
                 duration=4000,
+                open=True,
             ))
             return
 
         @_tratar_falha_de_ligacao
         def apagar_todos(e):
             execute("DELETE FROM inscricoes WHERE prova_id=%s", (pid,))
-            page.pop_dialog()
+            page.close(dialog_apagar_todos)
             carregar()
 
-        page.show_dialog(ft.AlertDialog(
+        dialog_apagar_todos = ft.AlertDialog(
             modal=True,
             title=ft.Text("Apagar todos os inscritos?"),
             content=ft.Text(
@@ -1079,19 +1135,20 @@ def inscricoes_view(page):
                 "também serão apagadas. Esta ação não pode ser desfeita."
             ),
             actions=[
-                ft.TextButton("Cancelar", on_click=lambda e: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda e: page.close(dialog_apagar_todos)),
                 ft.TextButton(
                     "Apagar todos", on_click=apagar_todos,
                     style=ft.ButtonStyle(color=VERMELHO),
                 ),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
-        ))
+        )
+        page.open(dialog_apagar_todos)
 
     picker = S.get("_inscricoes_picker")
     if picker is None:
         picker = ft.FilePicker()
-        page.services.append(picker)
+        page.overlay.append(picker)
         S["_inscricoes_picker"] = picker
 
     @_tratar_falha_de_ligacao
@@ -1363,68 +1420,40 @@ def inscricoes_view(page):
         elif not page.web:
             _mostrar_mensagem(page, "Transferência cancelada.", False)
 
-    ciclo_inscricao.on_select = alterar_ciclo
-    ano_inscricao.on_select = alterar_ano
-    turma_inscricao.on_select = selecionar_turma
+    ciclo_inscricao.on_change = alterar_ciclo
+    ano_inscricao.on_change = alterar_ano
+    turma_inscricao.on_change = selecionar_turma
     pesquisa.on_change = lambda e: carregar()
     carregar()
     limpar_lista_alunos()
     return ft.Column([
-        ft.Text("Inscrições", size=20, weight=ft.FontWeight.BOLD),
-        *([] if pid else [ft.Text(
-            "Cria uma prova em Configurações e seleciona-a no topo para carregar os alunos.",
-            color=VERMELHO,
-        )]),
         ft.Row([
-            pesquisa,
+            ft.Text("Inscrições", size=22, weight=ft.FontWeight.BOLD, color=TEXTO),
+            ft.Container(expand=True),
             ft.OutlinedButton(
                 "Exportar CSV",
                 icon=ft.Icons.DOWNLOAD,
                 on_click=exportar_csv,
                 disabled=not pid,
-                style=ft.ButtonStyle(
-                    shape=ft.RoundedRectangleBorder(radius=12),
-                ),
             ),
-            ft.Button(
-                "Carregar CSV — 500 alunos",
+            ft.OutlinedButton(
+                "Importar CSV",
                 icon=ft.Icons.UPLOAD,
                 on_click=importar_csv,
-                bgcolor=VERDE,
-                color=ft.Colors.WHITE,
-                style=ft.ButtonStyle(
-                    shape=ft.RoundedRectangleBorder(radius=12),
-                ),
-            ),
-            ft.OutlinedButton(
-                "Descarregar modelo 500 alunos",
-                icon=ft.Icons.FILE_DOWNLOAD,
-                on_click=descarregar_modelo,
-                style=ft.ButtonStyle(
-                    shape=ft.RoundedRectangleBorder(radius=12),
-                ),
-            ),
-            ft.OutlinedButton(
-                "Apagar todos os inscritos",
-                icon=ft.Icons.DELETE_SWEEP,
-                on_click=confirmar_apagar_todos,
-                style=ft.ButtonStyle(
-                    color=VERMELHO,
-                    shape=ft.RoundedRectangleBorder(radius=12),
-                ),
                 disabled=not pid,
             ),
-        ], wrap=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER),
-        ft.Divider(),
+            ft.OutlinedButton(
+                "Modelo CSV",
+                icon=ft.Icons.FILE_DOWNLOAD,
+                on_click=descarregar_modelo,
+            ),
+        ], wrap=True, spacing=8, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+        *([] if pid else [ft.Text(
+            "Cria uma prova em Configurações e seleciona-a no topo para carregar os alunos.",
+            color=VERMELHO,
+        )]),
         ft.Container(
             content=ft.Column([
-                ft.Text("Alunos para inscrição", size=18, weight=ft.FontWeight.BOLD),
-                ft.Text(
-                    "Seleciona o ciclo, o ano e a turma. O género e o escalão vêm "
-                    "automaticamente dos dados importados do CSV.",
-                    size=13,
-                    color="#637168",
-                ),
                 ft.Row([
                     ciclo_inscricao,
                     ano_inscricao,
@@ -1435,6 +1464,10 @@ def inscricoes_view(page):
                         on_click=carregar_alunos_para_inscrever,
                         bgcolor=VERDE_ESCURO,
                         color=ft.Colors.WHITE,
+                        height=48,
+                        style=ft.ButtonStyle(
+                            shape=ft.RoundedRectangleBorder(radius=10),
+                        ),
                     ),
                     ft.Button(
                         "Inscrever selecionados",
@@ -1443,24 +1476,57 @@ def inscricoes_view(page):
                         bgcolor=VERDE,
                         color=ft.Colors.WHITE,
                         disabled=not pid,
+                        height=48,
+                        style=ft.ButtonStyle(
+                            shape=ft.RoundedRectangleBorder(radius=10),
+                        ),
                     ),
-                ], wrap=True, spacing=12, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+                ], wrap=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER),
                 contador_alunos,
                 ft.Container(
                     content=ft.Row([tabela_alunos], scroll=ft.ScrollMode.AUTO),
                     padding=8,
-                    border=ft.Border.all(1, ft.Colors.OUTLINE_VARIANT),
+                    border=ft.Border(top=ft.BorderSide(1, "#DDE7DF"), right=ft.BorderSide(1, "#DDE7DF"), bottom=ft.BorderSide(1, "#DDE7DF"), left=ft.BorderSide(1, "#DDE7DF")),
                     border_radius=12,
                     bgcolor=ft.Colors.WHITE,
                 ),
             ], spacing=12),
-            padding=18,
+            padding=16,
             border_radius=16,
-            bgcolor=ft.Colors.SURFACE_CONTAINER_LOW,
+            bgcolor="#F7FAF8",
+            border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
         ),
-        ft.Divider(),
-        ft.Text("Inscrições nesta prova", weight=ft.FontWeight.BOLD),
-        lista,
+        ft.Container(
+            content=ft.Column([
+                ft.Row([
+                    ft.Text("Inscritos", size=18, weight=ft.FontWeight.BOLD, color=TEXTO),
+                    pesquisa,
+                    ft.Container(expand=True),
+                    ft.OutlinedButton(
+                        "Apagar todos",
+                        icon=ft.Icons.DELETE_SWEEP,
+                        on_click=confirmar_apagar_todos,
+                        style=ft.ButtonStyle(
+                            color=VERMELHO,
+                            shape=ft.RoundedRectangleBorder(radius=10),
+                        ),
+                        disabled=not pid,
+                    ),
+                ], wrap=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+                contador_inscritos,
+                ft.Container(
+                    content=ft.Row([tabela_inscritos], scroll=ft.ScrollMode.AUTO),
+                    padding=8,
+                    border=ft.Border(top=ft.BorderSide(1, "#DDE7DF"), right=ft.BorderSide(1, "#DDE7DF"), bottom=ft.BorderSide(1, "#DDE7DF"), left=ft.BorderSide(1, "#DDE7DF")),
+                    border_radius=12,
+                    bgcolor=ft.Colors.WHITE,
+                ),
+            ], spacing=10),
+            padding=16,
+            border_radius=16,
+            bgcolor=ft.Colors.WHITE,
+            border=ft.Border(top=ft.BorderSide(1, "#E2E9E4"), right=ft.BorderSide(1, "#E2E9E4"), bottom=ft.BorderSide(1, "#E2E9E4"), left=ft.BorderSide(1, "#E2E9E4")),
+        ),
     ], scroll=ft.ScrollMode.AUTO, expand=True)
 
 def partida_view(page):
@@ -1658,7 +1724,7 @@ def relatorios_view(page):
     picker = S.get("_relatorio_picker")
     if picker is None:
         picker = ft.FilePicker()
-        page.services.append(picker)
+        page.overlay.append(picker)
         S["_relatorio_picker"] = picker
 
     def obter_linhas():
@@ -1787,11 +1853,11 @@ def alunos_view(page):
         @_tratar_falha_de_ligacao
         def apagar(ev):
             execute("DELETE FROM alunos WHERE id=%s", (aluno_id,))
-            page.pop_dialog()
+            page.close(dialog_apagar)
             carregar()
             _mostrar_mensagem(page, "Aluno apagado.")
 
-        page.show_dialog(ft.AlertDialog(
+        dialog_apagar = ft.AlertDialog(
             modal=True,
             title=ft.Text("Apagar aluno?"),
             content=ft.Text(
@@ -1799,14 +1865,15 @@ def alunos_view(page):
                 "Esta ação não pode ser desfeita."
             ),
             actions=[
-                ft.TextButton("Cancelar", on_click=lambda ev: page.pop_dialog()),
+                ft.TextButton("Cancelar", on_click=lambda ev: page.close(dialog_apagar)),
                 ft.TextButton(
                     "Apagar", on_click=apagar,
                     style=ft.ButtonStyle(color=VERMELHO),
                 ),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
-        ))
+        )
+        page.open(dialog_apagar)
 
     @_tratar_falha_de_ligacao
     def criar_turma(e):
@@ -1971,5 +2038,8 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.run(main)
+    if hasattr(ft, "run"):
+        ft.run(main)
+    else:
+        ft.app(target=main)
     
